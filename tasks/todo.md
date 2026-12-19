@@ -8,9 +8,9 @@ See `tasks/plan.md` for architecture decisions and open questions.
 ### Task 1: Scaffold, models, registry, CLI skeleton
 **Description:** Create `pyproject.toml` (hatchling, dep: httpx, dev: pytest), src layout `src/vigil/`, core `models.py` (Severity enum, Finding dataclass with fingerprint), `registry.py` (module decorator + ordered discovery), `cli.py` (argparse: target, `-f`, `-o`, `--modules`, `--skip`, `--timeout`, `--version`; exit codes 0/2/3), and one `echo` module that returns a hardcoded finding. JSON report rendering inline for now.
 **Acceptance criteria:**
-- [ ] `pip install -e .` works, `vigil --help` and `vigil --version` run
-- [ ] `vigil http://example.invalid -f json` emits valid JSON with the echo finding (no fetch needed yet)
-- [ ] `tests/test_smoke.py` covers registry discovery and fingerprint stability
+- [x] `pip install -e .` works, `vigil --help` and `vigil --version` run
+- [x] `vigil http://example.invalid -f json` emits valid JSON with the echo finding (no fetch needed yet)
+- [x] `tests/test_smoke.py` covers registry discovery and fingerprint stability
 **Verification:** `pytest` green; CLI runs from a clean venv.
 **Dependencies:** None.
 **Files:** `pyproject.toml`, `src/vigil/{__init__,models,registry,cli}.py`, `src/vigil/modules/{__init__,echo}.py`, `tests/test_smoke.py`
@@ -19,9 +19,9 @@ See `tasks/plan.md` for architecture decisions and open questions.
 ### Task 2: Vulnerable fixture app + fetch layer
 **Description:** Build `tests/fixture_app.py`: a threaded `http.server` app serving `tests/fixtures/` with deliberately weak behavior (no security headers, weak CSP, flagless 30-year cookies, comments containing fake secrets, `/.git/HEAD` and `/swagger.json` routes, an `alg=none` JWT cookie, CORS that reflects any Origin). Then implement `fetcher.py`/`ScanContext.get()`: one `httpx.Client`, per-URL cache, timeout, custom UA, `--insecure`, network errors captured as structured results (not exceptions).
 **Acceptance criteria:**
-- [ ] Fixture app starts on an ephemeral port in a pytest session fixture and stops after
-- [ ] Fetcher caches repeated URLs (second get makes no network call), honors timeout, returns error objects for dead hosts
-- [ ] `tests/test_fetcher.py` passes against the fixture app only (no internet)
+- [x] Fixture app starts on an ephemeral port in a pytest session fixture and stops after
+- [x] Fetcher caches repeated URLs (second get makes no network call), honors timeout, returns error objects for dead hosts
+- [x] `tests/test_fetcher.py` passes against the fixture app only (no internet)
 **Verification:** `pytest tests/test_fetcher.py`
 **Dependencies:** Task 1.
 **Files:** `tests/fixture_app.py`, `tests/fixtures/*`, `src/vigil/fetcher.py`, `src/vigil/models.py` (ScanContext), `tests/test_fetcher.py`

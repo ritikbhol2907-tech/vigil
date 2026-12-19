@@ -73,8 +73,8 @@ Exit codes: 0 clean, 1 findings at or above `--fail-on` threshold (CI hook), 2 u
 Full task details with acceptance criteria live in `tasks/todo.md`.
 
 ### Phase 0: Foundation
-- [ ] Task 1: Scaffold (pyproject, models, registry, CLI skeleton, echo module, smoke test)
-- [ ] Task 2: Fixture app + fetch layer (ScanContext.get with cache/timeout/errors)
+- [x] Task 1: Scaffold (pyproject, models, registry, CLI skeleton, echo module, smoke test)
+- [x] Task 2: Fixture app + fetch layer (ScanContext.get with cache/timeout/errors)
 
 ### Checkpoint: Foundation
 - [ ] pytest green, `vigil --help` works, echo module produces a JSON report

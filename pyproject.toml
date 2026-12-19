@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vigil"
+version = "0.1.0"
+description = "Modular web recon & vulnerability triage CLI"
+requires-python = ">=3.11"
+dependencies = ["httpx"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+vigil = "vigil.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vigil"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
