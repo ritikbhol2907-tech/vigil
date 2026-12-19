@@ -77,10 +77,10 @@ Full task details with acceptance criteria live in `tasks/todo.md`.
 - [x] Task 2: Fixture app + fetch layer (ScanContext.get with cache/timeout/errors)
 
 ### Checkpoint: Foundation
-- [ ] pytest green, `vigil --help` works, echo module produces a JSON report
+- [x] pytest green, `vigil --help` works, echo module produces a JSON report
 
 ### Phase 1: Week 1 modules (passive and client leaks)
-- [ ] Task 3: Security header grader
+- [x] Task 3: Security header grader
 - [ ] Task 4: CSP weakness analyzer
 - [ ] Task 5: Cookie flags and expiry
 - [ ] Task 6: Comment and secret extractor

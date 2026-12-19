@@ -1,3 +1,3 @@
 """Importing this package registers every built-in module."""
 
-from . import echo  # noqa: F401
+from . import echo, headers  # noqa: F401

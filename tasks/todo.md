@@ -32,9 +32,9 @@ See `tasks/plan.md` for architecture decisions and open questions.
 ### Task 3: Security header grader (`headers.py`)
 **Description:** Pure `grade(headers) -> list[Finding]` plus `run(ctx)`. Checks CSP, HSTS, X-Frame-Options/frame-ancestors, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP, CORP. Produces per-header findings plus an overall A–F grade finding.
 **Acceptance criteria:**
-- [ ] Missing and weak values each produce findings with correct severity
-- [ ] Grade finding reflects the mix (all-missing = F, all-strong = A)
-- [ ] Unit test with header dicts; integration test flags the fixture app
+- [x] Missing and weak values each produce findings with correct severity
+- [x] Grade finding reflects the mix (all-missing = F, all-strong = A)
+- [x] Unit test with header dicts; integration test flags the fixture app
 **Verification:** `pytest tests/test_headers.py`
 **Dependencies:** Task 2.
 **Files:** `src/vigil/modules/headers.py`, `tests/test_headers.py`
