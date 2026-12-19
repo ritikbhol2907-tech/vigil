@@ -43,9 +43,9 @@ See `tasks/plan.md` for architecture decisions and open questions.
 ### Task 4: CSP weakness analyzer (`csp.py`)
 **Description:** Pure `analyze_csp(csp_string) -> list[Finding]`. Flags `unsafe-inline`, `unsafe-eval`, wildcard (`*`) and `https:`-wide origins in any directive, missing `default-src`/`base-uri`/`frame-ancestors`, data: in script-src. Runs on the CSP from the headers module's response.
 **Acceptance criteria:**
-- [ ] Each weakness class produces a distinct rule id
-- [ ] Strong CSP produces zero findings
-- [ ] Integration: fixture app CSP (contains unsafe-inline + wildcard) is flagged
+- [x] Each weakness class produces a distinct rule id
+- [x] Strong CSP produces zero findings
+- [x] Integration: fixture app CSP (contains unsafe-inline + wildcard) is flagged
 **Verification:** `pytest tests/test_csp.py`
 **Dependencies:** Task 2.
 **Files:** `src/vigil/modules/csp.py`, `tests/test_csp.py`
