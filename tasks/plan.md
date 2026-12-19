@@ -82,7 +82,7 @@ Full task details with acceptance criteria live in `tasks/todo.md`.
 ### Phase 1: Week 1 modules (passive and client leaks)
 - [x] Task 3: Security header grader
 - [x] Task 4: CSP weakness analyzer
-- [ ] Task 5: Cookie flags and expiry
+- [x] Task 5: Cookie flags and expiry
 - [ ] Task 6: Comment and secret extractor
 - [ ] Task 7: Exposure prober (.git, .env, /api-docs, Swagger)
 - [ ] Task 8: Report renderers (markdown + JSON) wired into CLI with summary and exit codes

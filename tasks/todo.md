@@ -54,9 +54,9 @@ See `tasks/plan.md` for architecture decisions and open questions.
 ### Task 5: Cookie flags and expiry (`cookies.py`)
 **Description:** Pure `analyze_cookies(set_cookie_headers) -> list[Finding]`. Flags missing HttpOnly, missing Secure, missing/None SameSite, and excessive lifetime (Expires or Max-Age beyond 365 days; fixture uses 30 years). Cookie values are masked in evidence.
 **Acceptance criteria:**
-- [ ] One finding per cookie per violated flag, evidence shows name + masked value only
-- [ ] 30-year expiry cookie flagged; 1-day cookie not flagged
-- [ ] Integration: fixture cookies produce the expected finding set
+- [x] One finding per cookie per violated flag, evidence shows name + masked value only
+- [x] 30-year expiry cookie flagged; 1-day cookie not flagged
+- [x] Integration: fixture cookies produce the expected finding set
 **Verification:** `pytest tests/test_cookies.py`
 **Dependencies:** Task 2.
 **Files:** `src/vigil/modules/cookies.py`, `tests/test_cookies.py`
